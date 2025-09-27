@@ -104,20 +104,23 @@ const EventMainTB = () => {
         switch (typevalueSel) {
             case 'events':
                 console.log('Fetching data...eer');
-                url = `api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource!%3Dsyslogd;eventCreateTime%3Dgt%3D1747558597559&ar=glob&limit=${eventmainLimitLabelSel}&offset=${pageSize}&order=desc&orderBy=id`
+
+                //   url=`http://192.168.66.167:8980/metronms/api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource!%3Dsyslogd&ar=glob&limit=50&offset=0&order=desc&orderBy=id`
+                url = `http://192.168.66.167:8980/metronms/api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource!%3Dsyslogd;eventCreateTime%3Dgt%3D1747558597559&ar=glob&limit=${eventmainLimitLabelSel}&offset=${pageSize}&order=desc&orderBy=id`
                 getDataEvntMain(url);
                 break;
 
             case 'syslogd':
                 console.log('Fetching data...ff');
-                // url = 'api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource%3D%3Dsyslogd;eventCreateTime%3Dgt%3D1744612448962&ar=glob&limit=50&offset=0&order=desc&orderBy=id';
-                url = `api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource%3D%3Dsyslogd;eventCreateTime%3Dgt%3D1749363005262&ar=glob&limit=${eventmainLimitLabelSel}&offset=${pageSize}&order=desc&orderBy=id`;
+                url = `http://192.168.66.167:8980/metronms/api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource%3D%3Dsyslogd;eventCreateTime%3Dgt%3D1749363005262&ar=glob&limit=${eventmainLimitLabelSel}&offset=${pageSize}&order=desc&orderBy=id`;
+                // url ='http://192.168.66.167:8980/metronms/api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource%3D%3Dsyslogd&ar=glob&limit=25&offset=0&order=desc&orderBy=id'
                 getDataEvntMain(url);
 
                 break;
             case 'auditlog':
                 console.log('Fetching data...lkkl');
-                url = `api/v2/audit/list?_s=&limit=${eventmainLimitLabelSel}&offset=${pageSize}&order=desc&orderBy=id`;
+                url = `http://192.168.66.167:8980/metronms/api/v2/audit/list?_s=&limit=${eventauditLimitLabelSel}&offset=${pageSize}&order=desc&orderBy=id`;
+                // url ='http://192.168.66.167:8980/metronms/api/v2/audit/list?_s=&limit=50&offset=0&order=desc&orderBy=id'
                 getDataEvntMain(url);
                 break;
 
@@ -126,7 +129,7 @@ const EventMainTB = () => {
 
                 break;
         }
-    }, [typevalueSel, pageSize, eventmainLimitLabelSel]);
+    }, [typevalueSel, pageSize, eventmainLimitLabelSel,eventauditLimitLabelSel]);
 
 //   useEffect(() => {
 //   if (typevalueSel === 'auditlog') {
@@ -240,10 +243,75 @@ const EventMainTB = () => {
         setEventauditLimitLabelSel(label)
     }
 
+    const handleRadialIP = async (url) => {
+        if (!eventipText) {
+            alert("Please enter a search term");
+            return;
+        }
+
+        setSearchBtn(true);
+        setIsLoading(true);
+        setIsError({ status: false, msg: "" });
+        const username = "admin";
+        const password = "admin";
+  
+        const token = btoa(`${username}:${password}`);
+  
+
+        try {
+            const response = await fetch(url,
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Basic ${token}`,
+                        "Content-Type": "application/json",
+                    },
+                }
+            );
+
+            if (response.status === 204) {
+                setIsLoading(false);
+                setEventmainData([]);
+                return;
+            }
+
+            const data = await response.json();
+
+            if (response.ok) {
+                setIsLoading(false);
+
+                let normalized = [];
+
+            if (url.includes('/audit/') && typevalueSel==='auditlog') {
+                normalized = data.audits || [];
+            } else if (data?.event && typevalueSel==='events' || typevalueSel==='syslogd' ) {
+                normalized = data.event;
+            }
+
+            setEventmainData(normalized);
+                setIsError({ status: false, msg: '' });
+            } else {
+                throw new Error("Data not found");
+            }
+        } catch (error) {
+            setIsLoading(false);
+            setIsError({ status: true, msg: error.message || "Something went wrong" });
+        }
+    };
+
+    const handleSearch = ()=>{
+        if (!eventipText.trim()) return;
+        const url = `http://192.168.66.167:8980/metronms/api/v2/events?_s=eventLogMsg==*${eventipText}*&limit=${eventmainLimitLabelSel}&offset=0&order=desc&orderBy=id`;
+         handleRadialIP(url);
+    }
+
 
     const handleClearSerch = () => {
         setSearchBtn(false);
         setEventipText('');
+        setEventmainData([]);
+
+        
     }
 
 
@@ -286,7 +354,7 @@ const EventMainTB = () => {
                         <span className="eventgolcl" onClick={toggleDropdown} >Golbal <span class="fa fa-chevron-down highlightText v-align-tt iconsy"></span></span>
 
                         <input type="text" value={eventipText} onChange={(e) => setEventipText(e.target.value)} style={{ marginLeft: '10px', marginRight: '10px' }} name="" placeholder="IP Address " id="" className="form-controlevents" />
-                        <button className="clearfix createbtn" >Search</button>
+                        <button className="clearfix createbtn" onClick={handleSearch}>Search</button>
                         <button className="clearfix createbtn" onClick={handleClearSerch} style={{ display: 'inline-block', marginLeft: '7px', display: searchBtn === true ? 'inline-block' : 'none' }}> Clear Search</button>
 
 
@@ -364,11 +432,11 @@ const EventMainTB = () => {
                                 <option value="saab">Disable</option>
                             </select>
 
-                            <select className="form-controll1" value={eventmainLimitValueSel} onChange={handleMainEventLimitValue} style={{ width: 'auto' }} aria-invalid="false">
-                                <option value="0" label="25">25</option>
-                                <option value="1" label="50">50</option>
-                                <option value="2" label="100">100</option>
-                                <option value="3" label="500">500</option>
+                            <select className="form-controll1" value={eventauditLimitLabelSel} onChange={handleMainAuditLimitValue} style={{ width: 'auto' }} aria-invalid="false">
+                                <option value="25" label="25">25</option>
+                                <option value="50" label="50">50</option>
+                                <option value="100" label="100">100</option>
+                                <option value="500" label="500">500</option>
                             </select>
                         </article>
 

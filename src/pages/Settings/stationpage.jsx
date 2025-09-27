@@ -35,7 +35,7 @@ const StationContainer=()=>{
                     setIsLoading(false);
                     setStationData(data.facility);
                     setIsError({ status: false, msg: "" });
-                } else {
+                } else {        
                     throw new Error("data not found");
                 }
             } catch (error) {
@@ -47,7 +47,7 @@ const StationContainer=()=>{
 
      useEffect(() => {
             // const url = `api/v2/locations?_s=&limit=${locationLimitValueSel}&offset=0&order=asc&orderBy=name`
-            const url='api/v2/facilities?_s=&limit=10&offset=0&order=asc&orderBy=name'
+            const url='http://192.168.66.167:8980/metronms/api/v2/facilities?_s=&limit=10&offset=0&order=asc&orderBy=name'
             getStationData(url);
     
         }, [locationLimitValueSel]);
@@ -152,7 +152,7 @@ const StationContainer=()=>{
                                             <td>{item.name}</td>
                                             <td>{item.regionName}</td>
                                             <td>{item.locationName}</td>
-                                            <td>{item.stcode}</td>
+                                            {/* <td>{item.stcode}</td> */}
                                             <td ><i className="fas fa-edit" onClick={()=> handleEditStationDt(item)}></i></td>
                                             <td><i className="fa fa-trash"></i></td>
                                         </tr>
@@ -169,7 +169,7 @@ const StationContainer=()=>{
                         mode={mode}
                         station = {editStation}
                         refreshStationData={()=>
-                        getStationData('api/v2/facilities?_s=&limit=10&offset=0&order=asc&orderBy=name')
+                        getStationData('http://192.168.66.167:8980/api/v2/facilities?_s=&limit=10&offset=0&order=asc&orderBy=name')
                         }
                         />
                     </article> 

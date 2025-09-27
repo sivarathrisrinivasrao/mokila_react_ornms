@@ -48,7 +48,7 @@ const UserContainer=()=>{
      useEffect(() => {
 
             // const url = `rest/users/list?limit=${userLimitValueSel}&offset=0&sort=asc`
-            const url='rest/users/list?limit=10&offset=0&sort=asc'
+            const url='http://192.168.66.167:8980/metronms/rest/users/list?limit=10&offset=0&sort=asc'
             getUserData(url);
     
         }, [userLimitValueSel]);
@@ -172,7 +172,7 @@ const UserContainer=()=>{
                         <UserSubCont handleSubContainer={handleSubContainer}
                         mode={mode}  
                         user={editUser} 
-                        refreshUserData={()=> getUserData('rest/users/list?limit=10&offset=0&sort=asc')}
+                        refreshUserData={()=> getUserData('http://192.168.66.167:8980/metronms/rest/users/list?limit=10&offset=0&sort=asc')}
                         />
                     </article> 
                     </article>

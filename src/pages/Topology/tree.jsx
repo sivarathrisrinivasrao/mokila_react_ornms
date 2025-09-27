@@ -18,6 +18,25 @@ const Tree = ({ data,getElementAtEvent,selectedNode,setSelectedNode,isLastChild}
   const [isError, setIsError] = useState({ status: false, msg: "" });
 
 
+
+
+const TreeList = ({ data, setSomeParentState }) => {
+  // ✅ Only runs after first render
+  useEffect(() => {
+    if (data && data.length > 0) {
+      setSomeParentState(data[0]); 
+    }
+  }, [data, setSomeParentState]);
+
+  return (
+    <ul>
+      {data.map((node, index) => (
+        <li key={index}>{node.text}</li>
+      ))}
+    </ul>
+  );
+};
+
   let url ='api/v2/treeview/regions/2/locations';
 
  const getDataObj=(e)=>{
@@ -31,7 +50,7 @@ console.log('jsjnjnjsdsnjd',dataName)
   return (
     <div className="d-tree">
       <ul className="d-flex d-tree-container flex-column neecl" style={{padding:'0',marginLeft:"45px"}}>
-        {data.map((tree,index) => (
+        {/* {data.map((tree,index) => (
           <TreeNode
              key={tree.label? tree.label: tree.text}
             node={tree}
@@ -43,6 +62,18 @@ console.log('jsjnjnjsdsnjd',dataName)
             isLastChild={index === data.length - 1}
             dataName={dataName}
             // parentNode={}
+          />
+        ))} */}
+
+        {data.map((tree, index) => (
+          <TreeNode
+            key={tree.data?.id || `${tree.text}-${index}`}
+            node={tree}
+            selectedNode={selectedNode}
+            setSelectedNode={setSelectedNode}
+            getElementAtEvent={getElementAtEvent}
+            isLastChild={index === data.length - 1}
+            dataName={dataName}
           />
         ))}
       </ul>
@@ -82,7 +113,7 @@ const TreeNode = ({ node, selectedNode, setSelectedNode,getElementAtEvent,isLast
  
 
   const getNodeLabel = (node) => {
-    const mode = node.data?.mode;
+    const mode = node.data?.mode || node?.nodes?.length;
   
     if (mode === "region" || mode === "location") {
       return node.data?.display || node.text || "Unknown";
@@ -97,8 +128,10 @@ const TreeNode = ({ node, selectedNode, setSelectedNode,getElementAtEvent,isLast
       return node.text || "Unnamed Facility";
     } else if (node.data?.parent === "yard" || mode === 'global') {
       return node.data?.display || "Unnamed Yard";
+    }else if(mode >0){
+      return node?.nodes[0]?.ip || "srinivas";
     } else {
-      return node.data?.display || node.text || "Unknown";
+      return node.data?.display || node.text || "Unknow";
     }
   };
   
@@ -129,6 +162,7 @@ const TreeNode = ({ node, selectedNode, setSelectedNode,getElementAtEvent,isLast
   
   return (
     <li
+    // key={node.label ? node.label : node.text}
       className={`d-tree-node border-0 ${!isLastChild ? 'line-hegt':''}`}
       onClick={(e) => {
         e.stopPropagation();
@@ -176,7 +210,7 @@ const TreeNode = ({ node, selectedNode, setSelectedNode,getElementAtEvent,isLast
         {/* //  <div className="d-tree-content default-line"> */}
 
           <ul className="d-flex d-tree-container flex-column neecl">
-            {Array.isArray(node.children) &&node.children.map((child,index) => ( 
+            {/* {Array.isArray(node.children) &&node.children.map((child,index) => ( 
               <TreeNode
               // parent ={children}
                 key={child.label ? child.label : child.text}
@@ -188,7 +222,19 @@ const TreeNode = ({ node, selectedNode, setSelectedNode,getElementAtEvent,isLast
                 // parent={node}
                 dataName={dataName}
               />
-            ))}
+            ))} */}
+
+          {Array.isArray(node.children) && node.children.map((child, index) => ( 
+            <TreeNode
+              key={child.data?.id || `${child.text}-${index}`}
+              node={child}
+              selectedNode={selectedNode}
+              setSelectedNode={setSelectedNode}
+              getElementAtEvent={getElementAtEvent}
+              isLastChild={index === node.children.length - 1}
+              dataName={dataName}
+            />
+          ))}
           </ul>
         </div>
       )}

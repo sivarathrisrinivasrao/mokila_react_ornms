@@ -89,7 +89,8 @@ const Tableone = () => {
         const baseFilter = `eventDisplay==Y;eventSource!=syslogd`;
         const severityFilter = eventSeverityValueSel !== "-1" ? `;eventSeverity==${eventSeverityValueSel}` : '';
         const timestamp = Date.now() - selectedDuration;
-        const url = `api/v2/events/list?_s=${baseFilter}${severityFilter};eventCreateTime=gt=${timestamp}&ar=glob&limit=${eventLimitLabelSel}&offset=${fromValue}`
+        const url = `
+       http://192.168.66.167:8980/metronms/api/v2/events/list?_s=${baseFilter}${severityFilter};eventCreateTime=gt=${timestamp}&ar=glob&limit=${eventLimitLabelSel}&offset=${fromValue}`
         // const url = `api/v2/events/list?_s=${baseFilter}${severityFilter};eventCreateTime=gt=${timestamp}&ar=glob&limit=${eventLimitLabelSel}&offset=0`;
 
         getDataEvents(url);

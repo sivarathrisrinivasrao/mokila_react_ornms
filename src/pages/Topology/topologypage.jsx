@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useState,useEffect, useRef } from "react";
 import TreeList from "../Topology/treelist";
 import MapLat from "../Topology/mapcomp";
 import TransmitTab from '../Topology/topologygraph';
@@ -19,6 +19,7 @@ import YardTbtwo from "./yardtwotb";
 import TrainLineView from "./trainlineview";
 import TrainLogs from "./trainlogs";
 import StationSvg from "./stationsvg";
+import MapComponent from "./samplemap";
 
 
 
@@ -29,12 +30,15 @@ const TopoPg = () => {
     const [textName, setTextName] = useState('');
 
     const isVisible = useSelector(state => state.visibility.isVisible);
-
+      const selectedNodeRef = useRef(null);
+    
     const handleNodeClick = (value) => {
          console.log('lplplp',value);
         setTextName(value);
+        selectedNodeRef.current = value
     }
-
+    const [nodeData, setNodeData] = useState([]);
+    const [locationData, setLocationData] = useState([]);
 
     const [yardfaclData, setYardfaclData] = useState([]);
 const [isLoading, setIsLoading] = useState(false);
@@ -43,6 +47,8 @@ const [trainView,setTrainView]= useState(false);
 const [stationView,setStationView]= useState(true);
 const [trainLabelDiply,setTrainLabelDiply] = useState(false);
 const [trainId,setTrainId] = useState('');
+// Add this at the top of your component, along with other state variables
+const [facilityCoordinates, setFacilityCoordinates] = useState(null);
 
 
 const getYardfaclData = async (url) => {
@@ -105,25 +111,33 @@ useEffect(() => {
                 return  <>   <TopoSvgViewer textName={textName}/>
                             <TopoSectionTable  textName={textName}/> </>
                     break;
-    
             default:
-                return <TopoSvgViewer textName={textName}/>
+                // return <TopoSvgViewer textName={textName}/>
+                return (
+                    <>
+                    {/* <MapLat/> */}
+                    </>
+                )
                 break;
         }
     }
 
     const renderSectFacility=(textName)=>{
         switch (textName.data.mode) {
-            // case 'facility':
-            //   return  <> <TopoSvgViewer textName={textName} setTrainLabelDiply={setTrainLabelDiply} setTrainView={setTrainView} setStationView={setStationView} setTrainId={setTrainId}/>
-            //   <StationNodeTableView  textName={textName}/>
-            //                </> 
-            //     break;
-            case 'facility':
-              return  <> <StationSvg textName={textName} setTrainLabelDiply={setTrainLabelDiply} setTrainView={setTrainView} setStationView={setStationView} setTrainId={setTrainId}/>
-              <StationNodeTableView  textName={textName}/>
+            case 'region':
+              return  <> <MapComponent facilityLat={textName.data} facilityLong={textName.data} locationData={locationData}/> 
                            </> 
                 break;
+        case 'location':
+               return  <> <MapComponent facilityLat={textName.data} facilityLong={textName.data} locationData={locationData}/> 
+                            </> 
+                break;
+        case 'facility':
+        return  <>  {selectedNodeRef.current[0]?.nodes && selectedNodeRef.current[0].nodes.length > 0 ? 
+            <> <MapComponent facilityLat={textName.data} facilityLong={textName.data} selectedNodeRef={selectedNodeRef}/> </> : ''
+             } 
+                        </> 
+            break;
             case 'Trains':
                 return  <TrainView textName={textName}/>
                     break;
@@ -148,8 +162,8 @@ useEffect(() => {
   
     if (mode === "region" || mode === "location") {
       return node.data?.display || node.text || "Unknown";
-    } else if (mode === "facility" || node.data?.parent === "yard_1") {
-      return `Station- ${node.text}` || "Unnamed Facility";
+    } else if (mode === "facility" ) {
+      return `${node.text}`;
     } else {
       return node.data?.display || node.text || "Unknown";
     }
@@ -163,7 +177,7 @@ useEffect(() => {
     }else if(mode === "location"){
         return 'Link View - Line-1';
     } else if(mode === "facility"){
-        return 'Station View';
+        return 'Area View';
     } 
     else if (
       mode === "AP" || 
@@ -172,11 +186,7 @@ useEffect(() => {
       mode === "encoder"
     ) {
       return textName.data?.systemname || "Unnamed Device";
-    } else if (textName.data?.parent === "yard_1") {
-      return textName.text || "Unnamed Facility";
-    } else if (textName.data?.parent === "yard") {
-      return textName.data?.display || "Unnamed Yard";
-    }else if (mode === 'global') {
+    } else if (mode === 'global') {
       return "Link View"; 
     }else {
       return "Link View"; 
@@ -218,21 +228,21 @@ useEffect(() => {
             </article>
             <article className="container-fluid">
             <article className="row">
-                <article className="col-sm-3 col-md-3 col-lg-3 col-xl-3 col-xxl-3">
+                <article className="col-sm-2 col-md-2 col-lg-2 col-xl-2 col-xxl-2">
                     <article className="border-allsd" style={{ height: '90vh', margin: '5px 5px 0 5px' }}>
                         <article className="row">
-                            <article className="col-7">
+                            <article className="col-6">
                                 <h1 className="topoheading">Topology</h1>
                             </article>
-                            <article className="col-4" style={{ float: 'right' }}>
+                            <article className="col-6" style={{ float: 'right' }}>
                                 <article style={{ float: 'right' }}>
-                                    <button className="createbtn">Refresh</button>
+                                    <button className="refresh">Refresh</button>
                                 </article>
                             </article>
                             <article className="row">
                                 <article className="col-12">
                                     <span className="radioSelct">Radio Mode:</span>
-                                    <select className="form-controlfirm" value="select" style={{ width: "auto" }} aria-invalid="false">
+                                    <select className="form-controlfirmm" value="select" style={{ width: "auto" }} aria-invalid="false">
                                         <option value="0" label="All">All</option>
                                         <option value="1" selected="selected" label="AP">AP</option>
                                         <option value="2" label="SU">SU</option>
@@ -268,12 +278,17 @@ useEffect(() => {
                             </article>
                         </article>
                         <hr  className="hrll" style={{marginBottom:'0px'}}/>
-                        <TreeList getElementAtEvent={handleNodeClick} />
-                       
-
+                        <TreeList
+                        getElementAtEvent={handleNodeClick}
+                        nodeData={nodeData}
+                        setNodeData={setNodeData}
+                        locationData={locationData}
+                        setLocationData={setLocationData}
+                        selectedNodeRef={selectedNodeRef}
+                        />
                     </article>
                 </article>
-                <article className="col-sm-9 col-md-9 col-lg-9 col-xl-9 col-xxl-9">
+                <article className="col-sm-10 col-md-10 col-lg-10 col-xl-10 col-xxl-10">
                     <article className="border-allsd" style={{ margin: '5px 0px 0 0px' }}>
 
                         <ul className="clearfix linklist border-b">
@@ -306,16 +321,17 @@ useEffect(() => {
                         {stationView === true
                                 ? (
                                     textName && textName.data &&
-                                    (textName.data.mode === "facility" ||
-                                        textName.data.mode === "Trains" ||
-                                        textName.data.mode === "mainline" ||
-                                        textName.data.mode === "yard")
+                                    (textName.data.mode === "region" ||
+                                        textName.data.mode === "location" ||
+                                        textName.data.mode === "facility" )
                                         ? renderSectFacility(textName)
                                         : renderSectComponent(textName)
                                     ) :''}
-
+                        {/* {textName?.data?.mode === 'stations' ? <> <MapComponent facilityLat={textName.data.lat} facilityLong={textName.data.long}/> </> : ''} */}
+                                    {/* {locationData[0]?.nodes && locationData[0].nodes.length > 0 ? 
+                                    <> <MapComponent facilityLat={textName.data} facilityLong={textName.data} locationData={locationData}/> </> : ''
+                                     } */}
                                {trainView === true ?  renderSectTrainView(trainView) :''}
-      
                 </article>
                 </article>
 
@@ -325,7 +341,3 @@ useEffect(() => {
 }
 
 export default TopoPg;
-
-
-
-

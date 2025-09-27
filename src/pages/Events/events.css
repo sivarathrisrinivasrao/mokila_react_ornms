@@ -155,6 +155,7 @@ tbody.eventstbdtb>tr{width: 100%;font-size: 12px;}
     outline: none;
     padding: 7px;
     width: 170px;
+    vertical-align: super;
 }
 .createbtn {
     background-color: #006fff;

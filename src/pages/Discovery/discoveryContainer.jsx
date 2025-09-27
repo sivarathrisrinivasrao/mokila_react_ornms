@@ -22,7 +22,7 @@ const DiscovContai = () => {
 
 
     const handleAddStart = async () => {
-        const url = 'api/v2/api/v2//discovery/specificdisc'
+        const url = 'http://192.168.66.167:8980/metronms/api/v2/api/v2//discovery/specificdisc'
 
         if (discAddValue.trim() === '') {
             setError('Please enter a valid IP Address');
@@ -77,7 +77,7 @@ const DiscovContai = () => {
             const username = 'admin';
             const password = 'admin';
             const token = btoa(`${username}:${password}`)
-            const response = await fetch("api/v2/discovery/rangedisc", {
+            const response = await fetch("http://192.168.66.167:8980/metronms/api/v2/discovery/rangedisc", {
                 method: "POST",
                 headers: {
                     'Authorization': `Basic ${token}`,
@@ -171,23 +171,25 @@ const DiscovContai = () => {
         }
     
         setLoading(true);
-        setError('');
+        setError(''); 
         setSuccess('');
     
         const formData = new FormData();
-        formData.append('upfile', selectedFile); // your API should accept a field named "file"
+        formData.append('upfile', selectedFile);
     
         try {
             const username = 'admin';
             const password = 'admin';
             const token = btoa(`${username}:${password}`)
-            const response = await fetch("api/v2/discovery/uploaddiscctx", {
+            const response = await fetch("http://192.168.66.167:8980/metronms/api/v2/discovery/uploaddiscctx", {
                 method: "POST",
                 headers: {
-                    'Authorization': `Basic ${token}`
+                    'Authorization': `Basic ${token}`,
+                    // "Content-Type": "application/json",
                 },
-                body: formData, // Don't set Content-Type manually!
+                body: formData,
             });
+
     
             if (response.ok) {
                 setSuccess('Discovery started successfully');

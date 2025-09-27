@@ -52,6 +52,11 @@ article.row {
     border: 1px solid #21232712;
 }
 
+
+.navlisttwo>li>i {
+    font-size: 20px;
+}
+
 .container-fluid {
     --bs-gutter-x: 0 !important;
     --bs-gutter-y: 0;

@@ -39,7 +39,7 @@ const UserSubCont = ({ handleSubContainer, refreshUserData,mode,user }) => {
 
     useEffect(() => {
         const fetchLinesData = async () => {
-            const url = 'api/v2/treeview/regions'
+            const url = 'http://192.168.66.167:8980/metronms/api/v2/treeview/regions'
             getLineData(url);
 
         }
@@ -136,7 +136,7 @@ const UserSubCont = ({ handleSubContainer, refreshUserData,mode,user }) => {
         const requestBody = isEditMode  ? xmlupdatePayload  : xmlpostPayload;
 
         const method = isEditMode  ? 'PUT' :'POST';
-        const url= isEditMode  ? `rest/users/${user["user-id"]}` :'rest/users';
+        const url= isEditMode  ? `http://192.168.66.167:8980/metronms/rest/users/${user["user-id"]}` :'rest/users';
 
         try {
             const username = 'admin';

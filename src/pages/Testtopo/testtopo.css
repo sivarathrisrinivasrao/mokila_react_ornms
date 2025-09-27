@@ -89,6 +89,7 @@ article.row {
     padding-top: 2px;
     font-family: "Lato-Regular";
     font-size: 13px;
+    vertical-align: super;
 }
 
 .radioSelct {
@@ -114,6 +115,24 @@ article.row {
     padding-left: 2px;
     width: 90px;
     letter-spacing: .5px;
+    vertical-align: super;
+}
+
+.form-controlfirmm {
+    background: #b4b4c53b;
+    border: none;
+    border-radius: 5px;
+    color: #212327;
+    font-size: 12px;
+    font-weight: 400;
+    height: 22px;
+    margin-left: 5px;
+    margin-right: 3px;
+    margin-top: 2px;
+    padding-left: 2px;
+    width: 90px;
+    letter-spacing: .5px;
+    /* vertical-align: super; */
 }
 
 .hrll {

@@ -19,7 +19,6 @@ const LeftNavList = () => {
             "/": 0,
             "/Discovery": 1,
             "/Topology": 2,
-            "/Wayside": 3,
             "/Configuration": 4,
             "/Event": 5,
             "/Inventory": 6,
@@ -47,24 +46,20 @@ const LeftNavList = () => {
                     <a>  <i className={`fas fa-lg fa-sitemap ${activeIndex === 2 ? 'activee' : ''}`}></i>
                         <span className="tooltipcll">Topology</span></a>
                     </li>
-                    <li onClick={() => handleClick('/Wayside')}>
-                    <a><i class={`fa-solid fa-tower-cell ${activeIndex === 3 ? 'activee' : ''}`}></i>
-                        <span className="tooltipcll">Wayside</span></a>
-                    </li>
                     {/* <li onClick={() => handleClick('/TestTopo')}>
                     <a>  <i className={`fas fa-lg fa-sitemap ${activeIndex === 6 ? 'activee' : ''}`}></i>
                         <span className="tooltipcll">TestTopo</span></a>
                     </li> */}
                     <li onClick={() => handleClick("/Event")}>
-                    <a>  <i className={`fas fa-lg fa-star ${activeIndex === 4 ? 'activee' : ''}`}></i>
+                    <a>  <i className={`fas fa-lg fa-star ${activeIndex === 5 ? 'activee' : ''}`}></i>
                         <span className="tooltipcll">Events</span></a>
                     </li>
                     <li onClick={() => handleClick("/Inventory")}>
-                    <a>   <i className={`fas fa-lg fa-file-alt ${activeIndex === 5 ? 'activee' : ''}`}></i>
+                    <a>   <i className={`fas fa-lg fa-file-alt ${activeIndex === 6 ? 'activee' : ''}`}></i>
                         <span className="tooltipcll">Inventory Reports</span></a>
                     </li>
                     <li onClick={() => handleClick("/Setting")}>
-                    <a>   <i className={`fas fa-lg fa-cog ${activeIndex === 7 ? 'activee' : ''}`}></i>
+                    <a>   <i className={`fas fa-lg fa-cog ${activeIndex === 8 ? 'activee' : ''}`}></i>
                         <span className="tooltipcll">Settings</span></a>
                     </li>
                 </ul>

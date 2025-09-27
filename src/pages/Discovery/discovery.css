@@ -446,4 +446,5 @@ button i.fa-paperclip {
     font-weight: 600;
     letter-spacing: .5px;
     padding: 5px;
+    vertical-align: super;
 }

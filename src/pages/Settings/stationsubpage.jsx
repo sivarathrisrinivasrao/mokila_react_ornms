@@ -12,7 +12,7 @@ const StationSubCont=({handleSubContainer,refreshStationData,station,mode})=>{
         
             const [error, setError] = useState('');
             const [success, setSuccess] = useState('');
-            const[linenameSel,setLinenameSel] = useState('');
+            const [linenameSel,setLinenameSel] = useState('');
             const [stationSel,setStationSel] = useState('');
             const [lineData,setLineData]= useState('');
             const [selStationData,setSelStationData] = useState('');
@@ -48,24 +48,24 @@ const StationSubCont=({handleSubContainer,refreshStationData,station,mode})=>{
     
         setLoading(true);
         setError('');
-        setSuccess('');
+        setSuccess(''); 
     
         const formData = new FormData();
-        formData.append('upfile', selectedFile); // your API should accept a field named "file"
+        formData.append('upfile', selectedFile);
     
         try {
             const username = 'admin';
             const password = 'admin';
             const token = btoa(`${username}:${password}`)
-            const response = await fetch("api/v2/facilities/uploaddiscctx", {
+            const response = await fetch("http://192.168.66.167:8980/metronms/api/v2/facilities/uploaddiscctx", {
                 method: "POST",
                 headers: {
                     'Authorization': `Basic ${token}`,
-                    "Content-Type": "application/json",
+                    // "Content-Type": "application/json",
                 },
-                body: formData, // Don't set Content-Type manually!
+                body: formData,
             });
-    
+
             if (response.ok) {
                 setSuccess('Discovery started successfully');
                 alert('Discovery started successfully')
@@ -135,7 +135,7 @@ const StationSubCont=({handleSubContainer,refreshStationData,station,mode})=>{
 
     useEffect(()=>{
         const fetchLines = async () => {
-        const url= 'api/v2/treeview/regions'
+        const url= 'http://192.168.66.167:8980/metronms/api/v2/treeview/regions'
        await getLineData(url) 
         };
 
@@ -179,7 +179,9 @@ const StationSubCont=({handleSubContainer,refreshStationData,station,mode})=>{
 
     useEffect(()=>{
         if(linenameSel && linenameSel !== '-1'){
-            const url=`api/v2/treeview/regions/${linenameSel}/locations`;
+            // const url=`http://192.168.66.167:8980/api/v2/treeview/regions/${linenameSel}/locations`;
+            // const url=`http://192.168.66.167:8980/api/v2/treeview/regions/locations`;
+            const url ='http://192.168.66.167:8980/metronms/api/v2/treeview/regions/2/locations'
 
             getSelStationData(url);
         }
@@ -208,12 +210,12 @@ const StationSubCont=({handleSubContainer,refreshStationData,station,mode})=>{
             stcode:stationCode
 
         }: {
-            name: stationName,
             region : {id:stationSel},
-            stcode: stationCode
+            name: stationName,
+            // stcode: stationCode
         };
         const method = isEditMode ? 'POST' : 'POST';
-        const url = isEditMode ? 'api/v2/facilities/update' :'api/v2/facilities'
+        const url = isEditMode ? 'http://192.168.66.167:8980/metronms/api/v2/facilities/update' :'http://192.168.66.167:8980/metronms/api/v2/facilities'
         try {
             const username = 'admin';
             const password = 'admin';
@@ -305,12 +307,13 @@ const StationSubCont=({handleSubContainer,refreshStationData,station,mode})=>{
 
                                     </article>
                                 </article>
-                                <label className="settinglabelsub">Station Code</label>
+                                {/* <label className="settinglabelsub">Station Code</label>
                                 <input type="text" name="" placeholder="" id="" className="settinglabelsubinp" 
                                 value={stationCode}
                                 onChange={e=> setStationCode(e.target.value)}
 
-                                />
+                                /> */}
+
                           {isEditMode &&   <article>
                             <p class="notepara">Note:</p>
                             <ul class="clearfix notelist"><li>Special characters single quote(') and space are not allowed</li><li>A maximum of 32 characters can be added</li></ul>

@@ -41,7 +41,7 @@ const GdChart = ({ getDataStatus }) => {
       const encoded = btoa(`${username}:${password}`); // base64 encode
 
       const eventSource = new EventSourcePolyfill(
-        'api/v2//dashboard/nodes/counts_fsummary',
+        'http://192.168.66.167:8980/metronms/api/v2//dashboard/nodes/counts_fsummary',
         {
           headers: {
             Authorization: `Basic ${encoded}`,
@@ -90,6 +90,19 @@ const GdChart = ({ getDataStatus }) => {
         return { name: key, value: parseInt(userDatapie[key], 10) };
       }
     });
+
+
+    const staArrayRaw = userDatapie === ''? [] : pieData;
+
+  // const hasItem = (name) => staArrayRaw.some(item => item.name === name);
+  
+  // if (staArrayRaw.length === 0) {
+  //   pieData.push({ name: 'active', value: 17 },{ name: 'inactive', value: 1 });
+  // }
+  
+  // if (!hasItem('camera')) {
+  //   staArrayRaw.push({ name: 'camera', down: 0, up: 0 });
+  // }
     
   const [activeItems, setActiveItems] = useState({});
   
@@ -141,11 +154,11 @@ const CustomTooltip = ({ active, payload }) => {
  
 const dispatch = useDispatch();
 
-const getIndividualfullpieData=(value,item)=>{
+const getIndividualfullpieData=(value,item)=>{ 
   dispatch(handleCurrentPie(item))
     setActiveChart(true);
   const valueMap={
-    active :"good",
+    active :"up",
     inactive: "down"
   }
   if (valueMap[item]){
@@ -153,9 +166,9 @@ const getIndividualfullpieData=(value,item)=>{
     console.log('errr',mappedValue)
     getDataStatus(value,mappedValue)
   }
-  else if (value === 'fullradial'){
-    getDataStatus(item,value)
-  }
+  // else if (value === 'fullradial'){
+  //   getDataStatus(item,value)
+  // }
 }
 
 const getClickFullrd=(index,item)=>{
@@ -207,7 +220,7 @@ return (
       {/* <article className={`radialchartcont ${activeChart===true ? "active" : ""}`}  */}
       <article className={`radialchartcont ${getChartClass()}`} 
 
-       onClick={() => getClickFullrd( 'fullradial','all')}
+       onClick={() => getClickFullrd( 'all','all')}
       >
 
         <PieChart width={279} height={334} className='righttt'>
@@ -247,7 +260,7 @@ return (
                   onClick={(e)=> {
                        e.stopPropagation();
                        e.preventDefault();
-                    getIndividualfullpieData('fullradial',entry.name)}}  
+                    getIndividualfullpieData('all',entry.name)}}  
                 />
               );
             })}

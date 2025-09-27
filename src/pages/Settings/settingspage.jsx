@@ -53,10 +53,10 @@ const SettPage = () => {
 
     const renderSettingSelectedComponent = () => {
         switch (containerSetting) {
-            case 'lines':
-                return <LineContainer/>;
-            case 'sections':
-                return <SectionContainer />;
+            // case 'lines':
+            //     return <LineContainer/>;
+            // case 'sections':
+            //     return <SectionContainer />;
             case 'stations':
                 return <StationContainer />;
             case 'users':
@@ -103,14 +103,14 @@ const SettPage = () => {
                             <ul className="clearfix list-pn proflist">
                                 <li><a href="" className="clearfix profilel new" onClick={(e) => showDropdown('profile',e)}><i className="fa fa-lg fa-cog"></i>Settings</a>
                                     <ul className="clearfix profsublist list-pn" id="vlan" style={{ display: 'block' }}>
-                                        <li onClick={() => SelectSettingCont('lines')}><img src={LinesIcon} alt="line"/> Lines</li>
-                                        <li onClick={() => SelectSettingCont('sections')}><img src={SectionIcon} alt="section"/> Sections</li>
-                                        <li onClick={() => SelectSettingCont('stations')}><img src={StationIcon} alt="station"/> Stations</li>
+                                        {/* <li onClick={() => SelectSettingCont('lines')}><img src={LinesIcon} alt="line"/> Lines</li> */}
+                                        {/* <li onClick={() => SelectSettingCont('sections')}><img src={SectionIcon} alt="section"/> Sections</li> */}
+                                        <li onClick={() => SelectSettingCont('stations')}><img src={StationIcon} alt="station"/>Facilities</li>
                                         <li onClick={() => SelectSettingCont('users')}><img src={UsersIcon} alt="user"/> Users</li>
-                                        <li onClick={() => SelectSettingCont('groups')}><img src={GroupsIcon} alt="group"/> Groups</li>
+                                        {/* <li onClick={() => SelectSettingCont('groups')}><img src={GroupsIcon} alt="group"/> Groups</li>
                                         <li onClick={() => SelectSettingCont('threshold')}><img src={ThresholdIcon} alt="threshold"/> Threshold</li>
                                         <li onClick={() => SelectSettingCont('snmpconfig')}><img src={SnmpIcon} alt="snmp config"/> SNMP Config</li>
-                                        <li onClick={() => SelectSettingCont('notification')}><img src={AlarmIcon} alt="notification config"/> Notifications Config</li>
+                                        <li onClick={() => SelectSettingCont('notification')}><img src={AlarmIcon} alt="notification config"/> Notifications Config</li> */}
                                         <li onClick={() => SelectSettingCont('severconfig')}><img src={ConfigIcon} alt="sever configuration"/> Server Configurations</li>
                                     </ul>
                                 </li>

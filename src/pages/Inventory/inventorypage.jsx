@@ -17,6 +17,10 @@ const InventRpt = () => {
     const [pageSize,setPageSize] = useState(1);
    const [limitValueSel, setLimitValueSel] = useState('');
     const [limitValueSelLabel, setLimitValueSelLabel] = useState('50');
+    const [rdData, setRdData] = useState('');
+    const [searchBtn, setSearchBtn] = useState(false);
+    const [radialipText, setRadialipText] = useState('');
+    
 
 
     const getDataInvety = async () => {
@@ -26,7 +30,7 @@ const InventRpt = () => {
             const username = 'admin';
             const password = 'admin';
             const token = btoa(`${username}:${password}`)
-            const url = `api/v2/nodes?_s=&limit=${limitValueSelLabel}&offset=${pageSize}&order=asc&orderBy=id`;
+            const url = `http://192.168.66.167:8980/metronms/api/v2/nodes?_s=&limit=${limitValueSelLabel}&offset=${pageSize}&order=asc&orderBy=id`;
 
 
             const options = {
@@ -154,81 +158,141 @@ const InventRpt = () => {
     const getNodeIdsBySelectedIPs = () => {
         if (!Array.isArray(invenData.node)) return [];
         return invenData.node
-            .filter((node) => selectedRows.includes(node.ipConfig.ipAddress))
+            .filter((node) => selectedRows.includes(node.primaryIP))
             .map((node) => node.id);
     };
 
 
+
+
     const handleBulkDelete = async () => {
+        if (selectedRows.length === 0) {
+          alert("No rows selected to delete.");
+          return;
+        }
+      
+        const idsToDelete = selectedRows;
+      
+        const bodyData = new URLSearchParams();
+        idsToDelete.forEach((id) => {
+          bodyData.append("nodeCheck", id);
+          bodyData.append("nodeData", id);
+        });
+      
+        try {
+          const response = await fetch("admin/deleteSelNodes", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
+            },
+            body: bodyData.toString(),
+          });
+      
+          if (response.ok) {
+            setSuccess("Nodes deleted successfully");
+            alert("Nodes deleted successfully");
+      
+            const updatedNodes = invenData.node.filter(
+              (node) => !idsToDelete.includes(node.id)
+            );
+      
+            setInvenData((prev) => ({
+              ...prev,
+              node: updatedNodes,
+              totalCount: updatedNodes.length,
+            }));
+      
+            setSelectedRows([]);
+          } else {
+            setIsError({ status: true, msg: "Error deleting nodes" });
+          }
+        } catch (error) {
+          console.error("Error:", error);
+          setIsError({
+            status: true,
+            msg: "An error occurred while deleting nodes.",
+          });
+        } finally {
+          setIsLoading(false);
+        }
+      };
+      
 
-
-        const idsToDelete = getNodeIdsBySelectedIPs();
-
-        if (idsToDelete.length === 0) {
-            alert("No rows selected to delete.");
+    const handleRadialIP = async (url) => {
+        if (!radialipText) {
+            alert("Please enter a search term");
             return;
         }
 
-        const bodyData = new URLSearchParams();
-        idsToDelete.forEach((id) => {
-            bodyData.append("nodeCheck", id);
-            bodyData.append("nodeData", id);
-        });
-        // const bodyData = new URLSearchParams();
-        // bodyData.append("nodeCheck", idToDelete);
-        // bodyData.append("nodeData", idToDelete);
+        setSearchBtn(true);
+        setIsLoading(true);
+        setIsError({ status: false, msg: "" });
+        const username = "admin";
+        const password = "admin";
+  
+        const token = btoa(`${username}:${password}`);
+  
 
         try {
-            const response = await fetch("admin/deleteSelNodes", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded"
-                },
-                body: bodyData.toString()
-            });
+            const response = await fetch(url,
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Basic ${token}`,
+                        "Content-Type": "application/json",
+                    },
+                }
+            );
+
+            if (response.status === 204) {
+                setIsLoading(false);
+                setRdData([]);
+                return;
+            }
+
+            const data = await response.json(); // Only parse once
 
             if (response.ok) {
-                setSuccess("Node deleted successfully");
-                alert('Node deleted successfully');
-                const updatedNodes = invenData.node.filter(node => node.id !== idsToDelete);
-                setInvenData(prev => ({
-                    ...prev,
-                    node: updatedNodes,
-                    totalCount: updatedNodes.length
-                }));
-                setSelectedRows([])
-
+                setIsLoading(false);
+                setInvenData(data);
+                setIsError({ status: false, msg: '' });
             } else {
-                setIsError({ status: true, msg: "Error deleting node" });
+                throw new Error("Data not found");
             }
         } catch (error) {
-            console.error("Error:", error);
-            setIsError({ status: true, msg: "An error occurred while deleting node." });
-        } finally {
             setIsLoading(false);
+            setIsError({ status: true, msg: error.message || "Something went wrong" });
         }
     };
+    
+    const handleSearch = ()=>{
+        if (!radialipText.trim()) return;
+        const url = `http://192.168.66.167:8980/metronms/api/v2/nodes?_s=assetRecord.serialNumber==${radialipText},sysName==${radialipText},label==${radialipText}&limit=${limitValueSelLabel}&offset=0&order=asc&orderBy=id`;
+         handleRadialIP(url);
+    }
 
 
-
-
-
+  
     const handleSelectAll = () => {
-        const allKeys = invenData.node.map((node) => node.ipConfig.ipAddress);
+        if (!Array.isArray(invenData.node)) return;
+      
+        const allIds = invenData.node.map(node => node.id);
+      
         if (selectedRows.length === invenData.node.length) {
-            setSelectedRows([]);
+          setSelectedRows([]);
         } else {
-            setSelectedRows(allKeys);
+          setSelectedRows(allIds);
         }
-    };
+      };
 
-    const handleCheckboxChange = (key) => {
-        setSelectedRows((prevSelected) =>
-            prevSelected.includes(key)
-                ? prevSelected.filter((rowKey) => rowKey !== key)
-                : [...prevSelected, key]
+   
+    const handleCheckboxChange = (id) => {
+        setSelectedRows((prev) =>
+          prev.includes(id)
+            ? prev.filter((rowId) => rowId !== id)
+            : [...prev, id]
         );
-    };
+      };
 
 
 
@@ -268,6 +332,14 @@ const InventRpt = () => {
         setLimitValueSelLabel(label)
     }
 
+    const handleClearSerch = () => {
+        setSearchBtn(false);
+        setRadialipText('');
+        setInvenData([])
+    }
+
+  
+
     return (
         <>
             <article className="display-f">
@@ -290,8 +362,18 @@ const InventRpt = () => {
                                 <span className="totalcl" style={{ marginLeft: '10px' }}>Total: <span>{invenData.totalCount}</span></span>
                                 <span className="totalcl">Good: <span>{activeTrueCount}</span></span>
                                 <span className="totalcl">Down: <span>{activeFalseCount}</span></span>
-                                <input type="text" style={{ marginRight: '10px' }} name="" placeholder="IP Address / System Name / Serial Number" id="" className="form-controlinventory" />
-                                <button className="clearfix createbtn">Search</button>
+                                {/* <input type="text" style={{ marginRight: '10px' }} name="" placeholder="IP Address / System Name / Serial Number" id="" className="form-controlinventory" />
+                                <button className="clearfix createbtn">Search</button> */}
+                                 <input name="" value={radialipText} onChange={(e) => setRadialipText(e.target.value)} placeholder="IP Address / System Name / Serial Number" id="" className="form-control1 searchbar1" />
+                                <button className="clearfix createbtn" onClick={() => {
+                                    handleSearch();
+                                }}
+
+                                    style={{ marginLeft: '7px' }}>Search</button>
+                                <button className="clearfix createbtn" onClick={handleClearSerch} style={{ marginLeft: '7px', display: searchBtn ? 'inline-block' : 'none' }}> Clear Search</button>
+
+
+                              
 
                             </article>
                             <article className="col-md-5">
@@ -361,16 +443,17 @@ const InventRpt = () => {
                                         invenData.node.map((event) => (
                                             <tr key={event.id} style={{ textAlign: 'center' }}>
                                                 <td><input type="checkbox" className="incl"
-                                                    checked={selectedRows.includes(event.ipConfig.ipAddress)}
-                                                    onChange={() => handleCheckboxChange(event.ipConfig.ipAddress)}
+                                                    checked={selectedRows.includes(event.id)}
+                                                    onChange={() => handleCheckboxChange(event.id)}
                                                 /></td>
                                                 <td style={{ width: "px" }}>{event.sysName}</td>
-                                                <td style={{ width: 'px' }}>{event.ipConfig.ipAddress}</td>
-                                                <td style={{ width: '' }}>{formatTime(event.sysUptime)}</td>
+                                                <td style={{ width: 'px' }}>{event.primaryIP}</td>
+                                                <td style={{ width: '' }}>{formatTime(event.createTime)}</td>
+                                                {/* <td style={{ width: '' }}>{event.foreignId}</td> */}
                                                 <td style={{ width: '' }}>{event.deviceType}</td>
                                                 <td style={{ width: '' }}>{event.region}</td>
                                                 <td style={{ width: '' }}>{event.facility}</td>
-                                                <td style={{ width: '' }}>{event.radioMode}</td>
+                                                <td style={{ width: '' }}>{}</td>
                                                 <td><i className="fa fa-sync"></i></td>
                                                 <td><i className="fa fa-trash" onClick={handleBulkDelete} ></i></td>
 

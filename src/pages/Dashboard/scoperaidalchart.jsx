@@ -28,8 +28,8 @@ const BsChart = ({ getDataStatus }) => {
       const username = 'admin';
       const password = 'admin';
       const token = btoa(`${username}:${password}`);
-      const url = 'api/v2/dashboard/networkstatus?filter=productCode&ar=';
-
+      // const url = 'api/v2/dashboard/networkstatus?filter=productCode&ar=';
+      const url= 'http://192.168.66.167:8980/metronms/api/v2/dashboard/networkstatus?filter=productCode&ar='
       const options = {
         method: "GET",
         headers: {
@@ -118,39 +118,38 @@ const BsChart = ({ getDataStatus }) => {
   //      up: 0
   //   });  
   // }
+  const staArrayRaw = userData ? extractValues(userData) : [];
 
-  const staArrayRaw = userData.sta ? extractValues(userData) : [];
-
-// Add missing items first
-const hasItem = (name) => staArrayRaw.some(item => item.name === name);
-
-if (!hasItem('transcoder')) {
-  staArrayRaw.push({ name: 'transcoder', down: 0, up: 0 });
-}
-
-if (!hasItem('cam')) {
-  staArrayRaw.push({ name: 'cam', down: 0, up: 0 });
-}
-
-if (!hasItem('obc')) {
-  staArrayRaw.push({ name: 'obc', down: 0, up: 0 });
-}
-
-if (!hasItem('encoder')) {
-  staArrayRaw.push({ name: 'encoder', down: 0, up: 0 });
-}
-
-if (!hasItem('ioc')) {
-  staArrayRaw.push({ name: 'ioc', down: 0, up: 0 });
-}
-
-// if (!hasItem('ptmp')) {
-//   staArrayRaw.push({ name: 'ptmp', down: 0, up: 0 });
-// }
-
-// Now apply sorting based on customOrder
-const customOrder = ['ap', 'transcoder', 'cam', 'obc', 'sta', 'encoder','ioc'];
-const staArray = staArrayRaw.sort((a, b) => {
+  // Add missing items first
+  const hasItem = (name) => staArrayRaw.some(item => item.name === name);
+  
+  if (!hasItem('desktop')) {
+    staArrayRaw.push({ name: 'desktop', down: 0, up: 0 });
+  }
+  
+  if (!hasItem('camera')) {
+    staArrayRaw.push({ name: 'camera', down: 0, up: 0 });
+  }
+  
+  if (!hasItem('printer')) {
+    staArrayRaw.push({ name: 'printer', down: 0, up: 0 });
+  }
+  
+  if (!hasItem('radio')) {
+    staArrayRaw.push({ name: 'radio', down: 0, up: 0 });
+  }
+  
+  if (!hasItem('switch')) {
+    staArrayRaw.push({ name: 'switch', down: 0, up: 0 });
+  }
+  
+  // if (!hasItem('ptmp')) {
+  //   staArrayRaw.push({ name: 'ptmp', down: 0, up: 0 });
+  // }
+  
+  // Now apply sorting based on customOrder
+  const customOrder = ['desktop', 'camera', 'printer', 'radio','switch'];
+  const staArray = staArrayRaw.sort((a, b) => {
   const indexA = customOrder.indexOf(a.name);
   const indexB = customOrder.indexOf(b.name);
 
@@ -222,20 +221,18 @@ const staArray = staArrayRaw.sort((a, b) => {
 
   const renderHeadname=(value)=>{
     switch (value) {
-      case 'ap':
-        return 'Station Nodes';
-      case "transcoder":
-        return 'Ip Transcoders  ';
-      case "cam":
-        return 'Ip Cameras';
-      case "sta":
-        return 'Train Radio';
+      case 'desktop':
+        return 'Desktop';
+      case "camera":
+        return 'Camera  ';
+      case "printer":
+        return 'Printer';
+      case "radio":
+        return 'Radio';
       case "encoder":
         return 'Encoders';
-      case "obc":
-          return 'OBC';
-      case "ioc":
-         return 'IO Contoller';
+      case "switch":
+          return 'Switch';
       default:
         return '';
     }

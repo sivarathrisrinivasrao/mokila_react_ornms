@@ -26,7 +26,7 @@ const Navbar = () => {
                 const username = "admin";
                 const password = "admin";
                 const token = btoa(`${username}:${password}`);
-             const url = 'api/v2/nodelinks/serverstats'
+             const url = 'http://192.168.66.167:8980/metronms/api/v2/nodelinks/serverstats'
 
                 const options = {
                     method: "GET",
