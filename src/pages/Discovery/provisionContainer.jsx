@@ -17,7 +17,7 @@ const ProvisionContainerDis = ({ proviContdata,getCloseProviCont,setIsProvisione
         console.log('kkppk',data);
         const nodeIds = data.map(item => item.nodeId);
         console.log('lpplsszzzzzzzz',nodeIds)
-        const url = 'http://192.168.66.167:8980/metronms/api/v2/profiles/4/applyToNodes'
+        const url = 'api/v2/profiles/4/applyToNodes'
 
         setError('');
 

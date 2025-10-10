@@ -57,7 +57,7 @@ const StationSubCont=({handleSubContainer,refreshStationData,station,mode})=>{
             const username = 'admin';
             const password = 'admin';
             const token = btoa(`${username}:${password}`)
-            const response = await fetch("http://192.168.66.167:8980/metronms/api/v2/facilities/uploaddiscctx", {
+            const response = await fetch("api/v2/facilities/uploaddiscctx", {
                 method: "POST",
                 headers: {
                     'Authorization': `Basic ${token}`,
@@ -135,7 +135,7 @@ const StationSubCont=({handleSubContainer,refreshStationData,station,mode})=>{
 
     useEffect(()=>{
         const fetchLines = async () => {
-        const url= 'http://192.168.66.167:8980/metronms/api/v2/treeview/regions'
+        const url= 'api/v2/treeview/regions'
        await getLineData(url) 
         };
 
@@ -181,7 +181,7 @@ const StationSubCont=({handleSubContainer,refreshStationData,station,mode})=>{
         if(linenameSel && linenameSel !== '-1'){
             // const url=`http://192.168.66.167:8980/api/v2/treeview/regions/${linenameSel}/locations`;
             // const url=`http://192.168.66.167:8980/api/v2/treeview/regions/locations`;
-            const url ='http://192.168.66.167:8980/metronms/api/v2/treeview/regions/2/locations'
+            const url ='api/v2/treeview/regions/2/locations'
 
             getSelStationData(url);
         }
@@ -215,7 +215,7 @@ const StationSubCont=({handleSubContainer,refreshStationData,station,mode})=>{
             // stcode: stationCode
         };
         const method = isEditMode ? 'POST' : 'POST';
-        const url = isEditMode ? 'http://192.168.66.167:8980/metronms/api/v2/facilities/update' :'http://192.168.66.167:8980/metronms/api/v2/facilities'
+        const url = isEditMode ? 'api/v2/facilities/update' :'api/v2/facilities'
         try {
             const username = 'admin';
             const password = 'admin';

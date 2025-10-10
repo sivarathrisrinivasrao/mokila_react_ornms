@@ -19,7 +19,7 @@ const SummaryTable=()=>{
             const username = 'admin';
             const password = 'admin';
             const token = btoa(`${username}:${password}`)
-            const url='http://192.168.66.167:8980/metronms/api/v2/dtask/list?_s=&limit=25&offset=0&order=desc&orderBy=id';
+            const url='api/v2/dtask/list?_s=&limit=25&offset=0&order=desc&orderBy=id';
            
       const options = {
         method: "GET", 

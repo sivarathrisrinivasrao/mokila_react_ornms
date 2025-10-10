@@ -22,7 +22,7 @@ const DiscovContai = () => {
 
 
     const handleAddStart = async () => {
-        const url = 'http://192.168.66.167:8980/metronms/api/v2/api/v2//discovery/specificdisc'
+        const url = 'api/v2/api/v2//discovery/specificdisc'
 
         if (discAddValue.trim() === '') {
             setError('Please enter a valid IP Address');
@@ -77,7 +77,7 @@ const DiscovContai = () => {
             const username = 'admin';
             const password = 'admin';
             const token = btoa(`${username}:${password}`)
-            const response = await fetch("http://192.168.66.167:8980/metronms/api/v2/discovery/rangedisc", {
+            const response = await fetch("api/v2/discovery/rangedisc", {
                 method: "POST",
                 headers: {
                     'Authorization': `Basic ${token}`,
@@ -181,7 +181,7 @@ const DiscovContai = () => {
             const username = 'admin';
             const password = 'admin';
             const token = btoa(`${username}:${password}`)
-            const response = await fetch("http://192.168.66.167:8980/metronms/api/v2/discovery/uploaddiscctx", {
+            const response = await fetch("api/v2/discovery/uploaddiscctx", {
                 method: "POST",
                 headers: {
                     'Authorization': `Basic ${token}`,

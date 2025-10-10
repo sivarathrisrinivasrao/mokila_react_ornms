@@ -30,7 +30,7 @@ const InventRpt = () => {
             const username = 'admin';
             const password = 'admin';
             const token = btoa(`${username}:${password}`)
-            const url = `http://192.168.66.167:8980/metronms/api/v2/nodes?_s=&limit=${limitValueSelLabel}&offset=${pageSize}&order=asc&orderBy=id`;
+            const url = `api/v2/nodes?_s=&limit=${limitValueSelLabel}&offset=${pageSize}&order=asc&orderBy=id`;
 
 
             const options = {
@@ -267,7 +267,7 @@ const InventRpt = () => {
     
     const handleSearch = ()=>{
         if (!radialipText.trim()) return;
-        const url = `http://192.168.66.167:8980/metronms/api/v2/nodes?_s=assetRecord.serialNumber==${radialipText},sysName==${radialipText},label==${radialipText}&limit=${limitValueSelLabel}&offset=0&order=asc&orderBy=id`;
+        const url = `api/v2/nodes?_s=assetRecord.serialNumber==${radialipText},sysName==${radialipText},label==${radialipText}&limit=${limitValueSelLabel}&offset=0&order=asc&orderBy=id`;
          handleRadialIP(url);
     }
 

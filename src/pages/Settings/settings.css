@@ -395,23 +395,23 @@ tbody.settingbdtb>tr{width: 100%;font-size: 12px;}
 }
 .arrowlf {
     height: 25px;
-    padding: 8px;
+    padding: 7px;
 }
 .arrowlf i {
     color: #212327;
     font-size: 12px;
     background-color: #f2f2f2;
     border-color: #f2f2f2;
-    transform: translateY(-9px);
+    transform: translateY(-2px);
 
 }
 .numcl {
     border: none;
-    padding-top: 4px;
+    padding-top: 3px;
     color: #212327;
     font-size: 12px;
-    transform: translateY(-9px);
-    padding-bottom: 3px;
+    transform: translateY(-2px);
+    padding-bottom: 4px;
 }
 .form-controlstting {
     background: #b4b4c53b;

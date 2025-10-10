@@ -64,7 +64,7 @@ const RadialDataTb = ({ radialData, dname, circleId, lineInfo }) => {
                     case 'printerall':
                     case 'radioall':
                 console.log('Fetching data...', radialData, dname);
-                url = `http://192.168.66.167:8980/metronms/api/v2/dashboard/filternodesg2?value=${radialData}&offset=0&limit=${limitValueSelLabel}&status=${dname}&sort=&by=desc&ar=`
+                url = `api/v2/dashboard/filternodesg2?value=${radialData}&offset=0&limit=${limitValueSelLabel}&status=${dname}&sort=&by=desc&ar=`
                 fetchDataRadial(url);
                 break;
                 case 'switchdown':
@@ -73,7 +73,7 @@ const RadialDataTb = ({ radialData, dname, circleId, lineInfo }) => {
                     case 'printerdown':
                     case 'radiodown':
                 console.log('Fetching data...', radialData, dname);
-                url = `http://192.168.66.167:8980/metronms/api/v2/dashboard/filternodesg2?value=${radialData}&offset=0&limit=${limitValueSelLabel}&status=${dname}&sort=&by=desc&ar=`
+                url = `api/v2/dashboard/filternodesg2?value=${radialData}&offset=0&limit=${limitValueSelLabel}&status=${dname}&sort=&by=desc&ar=`
                 fetchDataRadial(url);
                 break;
                 case 'switchup':
@@ -82,19 +82,19 @@ const RadialDataTb = ({ radialData, dname, circleId, lineInfo }) => {
                     case 'printerup':
                     case 'radioup':
                 console.log('Fetching data...', radialData, dname);
-                url = `http://192.168.66.167:8980/metronms/api/v2/dashboard/filternodesg2?value=${radialData}&offset=0&limit=${limitValueSelLabel}&status=${dname}&sort=&by=desc&ar=`
+                url = `api/v2/dashboard/filternodesg2?value=${radialData}&offset=0&limit=${limitValueSelLabel}&status=${dname}&sort=&by=desc&ar=`
                 fetchDataRadial(url);
                 break;
             case 'alldown':
             case 'allup':
                 console.log('Fetching data...', radialData, dname);
-                url = `http://192.168.66.167:8980/metronms/api/v2/dashboard/filternodesg2?value=${radialData}&offset=0&limit=${limitValueSelLabel}&status=${dname}&sort=&by=desc&ar=`
+                url = `api/v2/dashboard/filternodesg2?value=${radialData}&offset=0&limit=${limitValueSelLabel}&status=${dname}&sort=&by=desc&ar=`
                 fetchDataRadial(url);
                 break;
 
             case 'allall':
                 console.log('Fetching data...', radialData, dname);
-                url = `http://192.168.66.167:8980/metronms/api/v2/dashboard/filternodesg2?value=${radialData}&offset=0&limit=${limitValueSelLabel}&status=${dname}&sort=&by=desc&ar=`
+                url = `api/v2/dashboard/filternodesg2?value=${radialData}&offset=0&limit=${limitValueSelLabel}&status=${dname}&sort=&by=desc&ar=`
                 fetchDataRadial(url);
                 break;
 
@@ -110,8 +110,8 @@ const RadialDataTb = ({ radialData, dname, circleId, lineInfo }) => {
             case 'backhaul':
             case 'ptmp':
                 console.log('Fetching data...', radialData, dname);
-                // url = `http://192.168.66.167:8980/metronms/api/v2//dashboard/filternodesg?filter=productCode&value=${radialData}&offset=${pageSize}&limit=${limitValueSelLabel}&status=down&rd=${radialData}&sort=sysUptime&by=desc&ar=glob`
-                url = `http://192.168.66.167:8980/metronms/api/v2/dashboard/filternodesg2?value=${radialData}&offset=0&limit=${limitValueSelLabel}&status=${dname}&sort=&by=desc&ar=`
+                // url = `api/v2//dashboard/filternodesg?filter=productCode&value=${radialData}&offset=${pageSize}&limit=${limitValueSelLabel}&status=down&rd=${radialData}&sort=sysUptime&by=desc&ar=glob`
+                url = `api/v2/dashboard/filternodesg2?value=${radialData}&offset=0&limit=${limitValueSelLabel}&status=${dname}&sort=&by=desc&ar=`
                 fetchDataRadial(url);
                 break;
             
@@ -119,28 +119,28 @@ const RadialDataTb = ({ radialData, dname, circleId, lineInfo }) => {
             case 'Down':
                 console.log('Fetching data...', radialData);
                 // url = `api/v2/dashboard/filternodes?filter=radioMode&value=ap&offset=1&limit=${limitValueSelLabel}&status=all&rd=ap&sort=sysUptime&by=desc&ar=glob`;
-                url = 'http://192.168.66.167:8980/metronms/api/v2//dashboard/filternodesg?filter=ns&value=down&offset=1&limit=25&status=all&rd=encoder&sort=sysUptime&by=desc&ar=glob'
+                url = 'api/v2//dashboard/filternodesg?filter=ns&value=down&offset=1&limit=25&status=all&rd=encoder&sort=sysUptime&by=desc&ar=glob'
                 fetchDataRadial(url);
                 break;
             case 'line1-sec1':
                 console.log('Fetching data...', radialData);
-                url = `http://192.168.66.167:8980/metronms/api/v2//dashboard/filternodes?ar=line&facilities=line1-sec1&state=up&offset=${pageSize}&limit=${limitValueSelLabel}&status=up&sort=ipAddress&by=asc`;
+                url = `api/v2//dashboard/filternodes?ar=line&facilities=line1-sec1&state=up&offset=${pageSize}&limit=${limitValueSelLabel}&status=up&sort=ipAddress&by=asc`;
                 fetchDataRadial(url);
                 break;
             case 'line1-sec2':
                 console.log('Fetching data...', radialData);
-                url = `http://192.168.66.167:8980/metronms/api/v2//dashboard/filternodes?ar=line&facilities=line1-sec2&state=up&offset=${pageSize}&limit=${limitValueSelLabel}&status=up&sort=ipAddress&by=asc`
+                url = `api/v2//dashboard/filternodes?ar=line&facilities=line1-sec2&state=up&offset=${pageSize}&limit=${limitValueSelLabel}&status=up&sort=ipAddress&by=asc`
                 fetchDataRadial(url);
                 break;
             case 'line4-sec1':
                 console.log('Fetching data...', radialData);
-                url = `http://192.168.66.167:8980/metronms/api/v2//dashboard/filternodes?ar=line&facilities=line4-sec1&state=up&offset=${pageSize}&limit=${limitValueSelLabel}&status=up&sort=ipAddress&by=asc`;
+                url = `api/v2//dashboard/filternodes?ar=line&facilities=line4-sec1&state=up&offset=${pageSize}&limit=${limitValueSelLabel}&status=up&sort=ipAddress&by=asc`;
                 fetchDataRadial(url);
                 break;
 
             case 'nodeId':
                 console.log('Fetching full radial data...');
-                url = `http://192.168.66.167:8980/metronms/api/v2//dashboard/filternodesg?filter=productCode&value=ap&offset=${pageSize}&limit=${limitValueSelLabel}&status=all&rd=ap&sort=sysUptime&by=desc&ar=glob`
+                url = `api/v2//dashboard/filternodesg?filter=productCode&value=ap&offset=${pageSize}&limit=${limitValueSelLabel}&status=all&rd=ap&sort=sysUptime&by=desc&ar=glob`
                 // url = `api/v2/dashboard/filternodes?filter=ns&value=all&offset=1&limit=${limitValueSelLabel}&status=all&rd=ap&sort=sysUptime&by=desc&ar=glob`;
                 fetchDataRadial(url);
                 break;
@@ -152,12 +152,12 @@ const RadialDataTb = ({ radialData, dname, circleId, lineInfo }) => {
             case 'encoderall':
             case 'iocall':
                 console.log('Fetching full radial data...');
-                url = `http://192.168.66.167:8980/metronms/api/v2//dashboard/filternodesg?filter=productCode&value=${radialData}&offset=${pageSize}&limit=${limitValueSelLabel}&status=${dname}&rd=${radialData}&sort=sysUptime&by=desc&ar=glob`;
+                url = `api/v2//dashboard/filternodesg?filter=productCode&value=${radialData}&offset=${pageSize}&limit=${limitValueSelLabel}&status=${dname}&rd=${radialData}&sort=sysUptime&by=desc&ar=glob`;
                 fetchDataRadial(url);
                 break;
 
             default:
-                url = `http://192.168.66.167:8980/metronms/api/v2/dashboard/filternodesg2?value=all&offset=0&limit=${limitValueSelLabel}&status=all&sort=&by=desc&ar=`
+                url = `api/v2/dashboard/filternodesg2?value=all&offset=0&limit=${limitValueSelLabel}&status=all&sort=&by=desc&ar=`
                 fetchDataRadial(url);
                 break;
         }
@@ -170,15 +170,15 @@ const RadialDataTb = ({ radialData, dname, circleId, lineInfo }) => {
         console.log('dfghjk', lineInfo);
         switch (lineInfo) {
             case 'line1-sec1':
-                url = `http://192.168.66.167:8980/metronms/api/v2//dashboard/filternodes?ar=line1-sec1&facilities=${circleId}&state=down&offset=${pageSize}&limit=${limitValueSelLabel}&status=up&sort=ipAddress&by=asc`
+                url = `api/v2//dashboard/filternodes?ar=line1-sec1&facilities=${circleId}&state=down&offset=${pageSize}&limit=${limitValueSelLabel}&status=up&sort=ipAddress&by=asc`
                 fetchDataRadial(url);
                 break;
             case 'line1-sec2':
-                url = `http://192.168.66.167:8980/metronms/api/v2//dashboard/filternodes?ar=line1-sec2&facilities=${circleId}&state=down&offset=${pageSize}&limit=${limitValueSelLabel}&status=up&sort=ipAddress&by=asc`
+                url = `api/v2//dashboard/filternodes?ar=line1-sec2&facilities=${circleId}&state=down&offset=${pageSize}&limit=${limitValueSelLabel}&status=up&sort=ipAddress&by=asc`
                 fetchDataRadial(url);
                 break;
             case 'line4-sec1':
-                url = `http://192.168.66.167:8980/metronms/api/v2//dashboard/filternodes?ar=line4-sec1&facilities=${circleId}&state=down&offset=${pageSize}&limit=${limitValueSelLabel}&status=up&sort=ipAddress&by=asc`
+                url = `api/v2//dashboard/filternodes?ar=line4-sec1&facilities=${circleId}&state=down&offset=${pageSize}&limit=${limitValueSelLabel}&status=up&sort=ipAddress&by=asc`
                 fetchDataRadial(url);
                 break;
             default:
@@ -238,13 +238,13 @@ const RadialDataTb = ({ radialData, dname, circleId, lineInfo }) => {
 
     const handleSearch = ()=>{
         if (!radialipText.trim()) return;
-        const url = `http://192.168.66.167:8980/metronms/api/v2/nodes/search?_s=assetRecord.serialNumber==${radialipText},sysName==${radialipText},label==${radialipText}&limit=${limitValueSelLabel}&offset=0&order=asc`;
+        const url = `api/v2/nodes/search?_s=assetRecord.serialNumber==${radialipText},sysName==${radialipText},label==${radialipText}&limit=${limitValueSelLabel}&offset=0&order=asc`;
          handleRadialIP(url);
     }
 
     // useEffect(() => {
     //     if (!radialipText.trim()) return;
-    //     const url = `http://192.168.66.167:8980/metronms/api/v2/nodes/search?_s=assetRecord.serialNumber==${radialipText},sysName==${radialipText},label==${radialipText}&limit=${limitValueSelLabel}&offset=0&order=asc`;
+    //     const url = `api/v2/nodes/search?_s=assetRecord.serialNumber==${radialipText},sysName==${radialipText},label==${radialipText}&limit=${limitValueSelLabel}&offset=0&order=asc`;
     //     handleRadialIP(url);
     // }, [limitValueSelLabel]);
 
@@ -423,7 +423,7 @@ const RadialDataTb = ({ radialData, dname, circleId, lineInfo }) => {
                                 rdData.map((node, index) => (
                                     <tr key={index}>
                                         <td><a href={`http://${node.ipAddress}`} target="_blank">{node.sysName}</a></td>
-                                        <td className="highlightText" onClick={() => handleRowClick(node)} >{node.ipAddress}</td>
+                                        <td className="highlightText">{node.ipAddress}</td>
                                         <td>{node.sysStatus}</td>
                                         {/* <td>{node.nodeId}</td> */}
                                         <td>{node.deviceType}</td>

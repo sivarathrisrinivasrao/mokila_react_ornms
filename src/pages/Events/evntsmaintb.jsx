@@ -105,22 +105,22 @@ const EventMainTB = () => {
             case 'events':
                 console.log('Fetching data...eer');
 
-                //   url=`http://192.168.66.167:8980/metronms/api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource!%3Dsyslogd&ar=glob&limit=50&offset=0&order=desc&orderBy=id`
-                url = `http://192.168.66.167:8980/metronms/api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource!%3Dsyslogd;eventCreateTime%3Dgt%3D1747558597559&ar=glob&limit=${eventmainLimitLabelSel}&offset=${pageSize}&order=desc&orderBy=id`
+                //   url=`api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource!%3Dsyslogd&ar=glob&limit=50&offset=0&order=desc&orderBy=id`
+                url = `api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource!%3Dsyslogd;eventCreateTime%3Dgt%3D1747558597559&ar=glob&limit=${eventmainLimitLabelSel}&offset=${pageSize}&order=desc&orderBy=id`
                 getDataEvntMain(url);
                 break;
 
             case 'syslogd':
                 console.log('Fetching data...ff');
-                url = `http://192.168.66.167:8980/metronms/api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource%3D%3Dsyslogd;eventCreateTime%3Dgt%3D1749363005262&ar=glob&limit=${eventmainLimitLabelSel}&offset=${pageSize}&order=desc&orderBy=id`;
-                // url ='http://192.168.66.167:8980/metronms/api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource%3D%3Dsyslogd&ar=glob&limit=25&offset=0&order=desc&orderBy=id'
+                url = `api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource%3D%3Dsyslogd;eventCreateTime%3Dgt%3D1749363005262&ar=glob&limit=${eventmainLimitLabelSel}&offset=${pageSize}&order=desc&orderBy=id`;
+                // url ='api/v2/events/list?_s=eventDisplay%3D%3DY;eventSource%3D%3Dsyslogd&ar=glob&limit=25&offset=0&order=desc&orderBy=id'
                 getDataEvntMain(url);
 
                 break;
             case 'auditlog':
                 console.log('Fetching data...lkkl');
-                url = `http://192.168.66.167:8980/metronms/api/v2/audit/list?_s=&limit=${eventauditLimitLabelSel}&offset=${pageSize}&order=desc&orderBy=id`;
-                // url ='http://192.168.66.167:8980/metronms/api/v2/audit/list?_s=&limit=50&offset=0&order=desc&orderBy=id'
+                url = `api/v2/audit/list?_s=&limit=${eventauditLimitLabelSel}&offset=${pageSize}&order=desc&orderBy=id`;
+                // url ='api/v2/audit/list?_s=&limit=50&offset=0&order=desc&orderBy=id'
                 getDataEvntMain(url);
                 break;
 
@@ -301,7 +301,7 @@ const EventMainTB = () => {
 
     const handleSearch = ()=>{
         if (!eventipText.trim()) return;
-        const url = `http://192.168.66.167:8980/metronms/api/v2/events?_s=eventLogMsg==*${eventipText}*&limit=${eventmainLimitLabelSel}&offset=0&order=desc&orderBy=id`;
+        const url = `api/v2/events?_s=eventLogMsg==*${eventipText}*&limit=${eventmainLimitLabelSel}&offset=0&order=desc&orderBy=id`;
          handleRadialIP(url);
     }
 

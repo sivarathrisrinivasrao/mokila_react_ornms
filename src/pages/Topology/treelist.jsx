@@ -102,28 +102,28 @@
   
 //     switch (selectedNode?.data?.mode) {
 //       case 'global':
-//         url = "http://192.168.66.167:8980/metronms/api/v2/treeview/regions";
+//         url = "api/v2/treeview/regions";
 //         getDatanodesLine(url);
 //         break;
   
 //       case 'region':
-//         url = `http://192.168.66.167:8980/metronms/api/v2/treeview/regions/${selectedNode.data.id}/locations`;
+//         url = `api/v2/treeview/regions/${selectedNode.data.id}/locations`;
 //         getDatanodesLine(url);
 //         break;
 
 //       case 'location':
-//         url = `http://192.168.66.167:8980/metronms/api/v2/treeview/locations/${selectedNode.data.id}/facilitiesn?show=all`;
+//         url = `api/v2/treeview/locations/${selectedNode.data.id}/facilitiesn?show=all`;
 //         getDatanodesLine(url);
 //         break;
 
 //         case 'facility':
-//           url = `http://192.168.66.167:8980/metronms/api/v2/treeview/facility/${selectedNode.data.id}/treenodes?show=all`;
+//           url = `api/v2/treeview/facility/${selectedNode.data.id}/treenodes?show=all`;
 //           getDatanodesLine(url);
 //           break;
 
        
 //       case 'Trains':
-//         url = `http://192.168.66.167:8980/metronms/api/v2/treeview/regions/${selectedNode.data.id}/locations`;
+//         url = `api/v2/treeview/regions/${selectedNode.data.id}/locations`;
 //         getDatanodesLine(url);
 //         break;
 //       // case 'facility':
@@ -131,7 +131,7 @@
 //       //   getDatanodesLine(url);
 //       // break;
 //       case 'yard':
-//         url = `http://192.168.66.167:8980/metronms/api/v2/treeview/locations/${selectedNode.data.id}/facilitiesn?show=all`;
+//         url = `api/v2/treeview/locations/${selectedNode.data.id}/facilitiesn?show=all`;
 //         getDatanodesLine(url);
 //         break;
   
@@ -170,7 +170,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Tree from '../Topology/tree';
-import MapComponent from './samplemap'; // Import the MapComponent
+import MapComponent from './topologymap'; // Import the MapComponent
 import './../Topology/topology.css';
 
 const TreeList = ({ getElementAtEvent, setNodeData, nodeData ,locationData,setLocationData,selectedNodeRef}) => {
@@ -266,29 +266,104 @@ const TreeList = ({ getElementAtEvent, setNodeData, nodeData ,locationData,setLo
     }
   };
 
+  const getDataFacilitynodesLine = async (url) => {
+    setIsLoading(true);
+    setIsError({ status: false, msg: "" });
+
+    try { 
+      const username = "admin";
+      const password = "admin";
+
+      const token = btoa(`${username}:${password}`);
+
+      const headers = new Headers();
+      headers.set("Authorization", "Basic " + btoa(username + ":" + password));
+
+      const options = {
+        method: "GET",
+        headers: {
+          Authorization: `Basic ${token}`,
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+      };
+
+      const response = await fetch(url, options);
+      const data = await response.json();
+
+      if (response.ok) {
+        setIsLoading(false);
+        const filteredData = (Array.isArray(data.nodes) ? data.nodes : [data.nodes]).map((node) => ({
+          ...node,
+          children: [],
+        }));
+        setNodeData(filteredData);
+        selectedNodeRef.current = filteredData
+
+        // If the selected node is "facility", extract latitude and longitude
+        if (selectedNode?.data?.mode === "facility" && data.nodes?.length > 0) {
+          const { latitude, longitude } = data.nodes[0].data;
+          setFacilityCoordinates({ lat: parseFloat(latitude), lng: parseFloat(longitude) });
+        }
+
+        setTreeData((prevTreeData) => {
+          const newTreeData = JSON.parse(JSON.stringify(prevTreeData));
+
+          const updateNodeChildren = (nodes) => {
+            for (let node of nodes) {
+              if (
+                node.data?.id === selectedNode.data?.id &&
+                node.data?.mode === selectedNode.data?.mode
+              )   {
+                if (!node.children || node.children.length === 0) {
+                  node.children = filteredData;
+                }else{
+                  setLocationData(filteredData);
+                }
+                return true;
+              }
+              if (node.children && node.children.length > 0) {
+                if (updateNodeChildren(node.children)) return true;
+              }
+            }
+            return false;
+          };
+
+          updateNodeChildren(newTreeData);
+          return newTreeData;
+        });
+      } else {
+        throw new Error("data not found");
+      }
+    } catch (error) {
+      setIsLoading(false);
+      setIsError({ status: true, msg: error.message });
+    }
+  };
+
   useEffect(() => {
     if (!selectedNode) return;
     let url = "";
 
     switch (selectedNode?.data?.mode) {
       case "global":
-        url = "http://192.168.66.167:8980/metronms/api/v2/treeview/regions";
+        url = "api/v2/treeview/regions";
         getDatanodesLine(url);
         break;
 
       case "region":
-        url = `http://192.168.66.167:8980/metronms/api/v2/treeview/regions/${selectedNode.data.id}/locations`;
+        url = `api/v2/treeview/regions/${selectedNode.data.id}/locations`;
         getDatanodesLine(url);
         break;
 
       case "location":
-        url = `http://192.168.66.167:8980/metronms/api/v2/treeview/locations/${selectedNode.data.id}/facilitiesn?show=all`;
+        url = `api/v2/treeview/locations/${selectedNode.data.id}/facilitiesn?show=all`;
         getDatanodesLine(url);
         break;
 
       case "facility":
-        url = `http://192.168.66.167:8980/metronms/api/v2/treeview/facility/${selectedNode.data.id}/treenodes?show=all`;
-        getDatanodesLine(url);
+        url = `api/v2/treeview/facility/${selectedNode.data.id}/treenodes?show=all`;
+        getDataFacilitynodesLine(url);
         break;
 
       default:

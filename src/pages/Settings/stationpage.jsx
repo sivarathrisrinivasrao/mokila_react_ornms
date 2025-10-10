@@ -47,7 +47,7 @@ const StationContainer=()=>{
 
      useEffect(() => {
             // const url = `api/v2/locations?_s=&limit=${locationLimitValueSel}&offset=0&order=asc&orderBy=name`
-            const url='http://192.168.66.167:8980/metronms/api/v2/facilities?_s=&limit=10&offset=0&order=asc&orderBy=name'
+            const url='api/v2/facilities?_s=&limit=10&offset=0&order=asc&orderBy=name'
             getStationData(url);
     
         }, [locationLimitValueSel]);
@@ -115,7 +115,7 @@ const StationContainer=()=>{
                                     <thead className="settingthtb">
                                         <tr>
                                             <th>Station </th>
-                                            <th>Line</th>
+                                            <th>Area</th>
                                             <th>Section</th>
                                             <th>Edit</th>
                                             <th>Delete </th>

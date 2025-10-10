@@ -63,23 +63,58 @@ const FitBounds = ({ markers }) => {
   return null;
 };
 
-const MapComponent = ({ selectedNodeRef }) => {
+const MapComponent = ({ selectedNodeRef,textName }) => {
   let markers = [];
+if (!selectedNodeRef?.current || !selectedNodeRef.current[0]) {
+   if(textName){
+ 
+    const data = textName.data;
+    markers = [
+      {
+        id: data.nodeId,
+        position: [
+          parseFloat(data.latitude),
+          parseFloat(data.longitude),
+        ],
+        popup: `${data.systemName} (${data.display})`,
+        deviceType: data.deviceType?.toUpperCase() || "",
+      },
+    ];
+    
+  }else{
+  markers = [
+    {
+      id: 0,
+      position: [0, 0],
+      popup: "(No Data)",
+      deviceType: "",
+    },
+  ];
+}
+} else {
+  const dataBlock = selectedNodeRef.current;
 
-  if (selectedNodeRef === undefined) {
-    markers = [{ id: 0, position: [0, 0], popup: "(No Data)", deviceType: "" }];
-  } else {
-    markers = selectedNodeRef?.current[0]?.nodes
-      .map((item) => ({
-        id: item.nodeId,
-        position: [parseFloat(item.latitude), parseFloat(item.longitude)],
-        popup: `${item.systemName} (${item.ip})`,
-        deviceType: item.deviceType?.toUpperCase() || "",
-      }))
-      .filter(
-        (m) => !isNaN(m.position[0]) && !isNaN(m.position[1])
-      );
-  }
+  markers = Object.keys(dataBlock)
+    .filter((key) => !isNaN(key)) // only numeric keys
+    .map((key) => {
+      const item = dataBlock[key];
+      const data = item.data;
+
+      return {
+        id: data.nodeId || Number(key),
+        position: [
+          parseFloat(data.latitude),
+          parseFloat(data.longitude),
+        ],
+        popup: `${data.systemName} (${data.ip})`,
+        deviceType: data.deviceType?.toUpperCase() || "",
+      };
+    })
+    .filter(
+      (m) => !isNaN(m.position[0]) && !isNaN(m.position[1])
+    );
+}
+
 
   console.log("Markers:", markers);
 
@@ -87,7 +122,7 @@ const MapComponent = ({ selectedNodeRef }) => {
     <MapContainer
       center={[17.4375, 78.4567]}
       zoom={13}
-      style={{ height: "744px", width: "100%" }}
+      style={{ height: "792px", width: "100%" }}
     >
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

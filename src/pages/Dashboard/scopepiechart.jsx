@@ -41,7 +41,7 @@ const GdChart = ({ getDataStatus }) => {
       const encoded = btoa(`${username}:${password}`); // base64 encode
 
       const eventSource = new EventSourcePolyfill(
-        'http://192.168.66.167:8980/metronms/api/v2//dashboard/nodes/counts_fsummary',
+        'api/v2//dashboard/nodes/counts_fsummary',
         {
           headers: {
             Authorization: `Basic ${encoded}`,

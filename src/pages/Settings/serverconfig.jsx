@@ -29,7 +29,7 @@ const ServerConfigContainer = () => {
         setUserFtp(!userFtp)
     }
 
- const EMAILCONFIG_URL='http://192.168.66.167:8980/metronms/api/v2/eventnotice/mail'
+ const EMAILCONFIG_URL='api/v2/eventnotice/mail'
 
     const handleEmailCont = () => {
         setEmailDropdw(!emailDropdw);

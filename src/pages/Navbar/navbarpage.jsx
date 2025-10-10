@@ -1,4 +1,5 @@
 import React,{useState,useEffect} from "react";
+import { useNavigate } from "react-router-dom";
 import '../ornms.css';
 import logo from '../../assets/img/keywestlogo.png'
 import {  useDispatch } from 'react-redux';
@@ -15,6 +16,7 @@ import '../Navbar/navbarpage.css';
 
 const Navbar = () => {
 
+  const navigate = useNavigate();
      const [userData, setUserData] = useState({});
         const [isLoading, setIsLoading] = useState(false)
         const [isError, setIsError] = useState({ status: false, msg: "" }) 
@@ -26,7 +28,7 @@ const Navbar = () => {
                 const username = "admin";
                 const password = "admin";
                 const token = btoa(`${username}:${password}`);
-             const url = 'http://192.168.66.167:8980/metronms/api/v2/nodelinks/serverstats'
+             const url = 'api/v2/nodelinks/serverstats'
 
                 const options = {
                     method: "GET",
@@ -139,9 +141,16 @@ const Navbar = () => {
     //   console.log('ooooo',tokenAdd);
       
 
-      const handleLogout=()=>{
-            
-      }
+   
+
+//     const handleLogout = () => {
+//   localStorage.removeItem('token');
+//   sessionStorage.clear();
+//   window.location.href = '/login';
+// };
+
+
+
   
   return (
     <section className="container-fluid">
@@ -171,9 +180,14 @@ const Navbar = () => {
                     <li>
                         <h6>admin</h6>
                     </li>
-                    <li onClick={handleLogout}>
-                    <i className="fa fa-sign-out fa-2x accentColor"></i>
+                    <li style={{ cursor: 'pointer' }}>
+                        <a href="j_spring_security_logout">
+                            <i className="fa fa-sign-out fa-2x accentColor"></i>
+                            </a>
                     </li>
+                    {/* <a id="logoutid" style="padding-left:20px;" href="j_spring_security_logout">
+                        <i class="fa fa-sign-out fa-2x accentColor" style="font-size: 1.8em;line-height: 1.5em;vertical-align: middle;"></i>
+                        </a> */}
                 </ul>
               
             </article>

@@ -19,7 +19,8 @@ import YardTbtwo from "./yardtwotb";
 import TrainLineView from "./trainlineview";
 import TrainLogs from "./trainlogs";
 import StationSvg from "./stationsvg";
-import MapComponent from "./samplemap";
+import MapComponent from "./topologymap";
+import NodeTable from "./toponodetable";
 
 
 
@@ -133,10 +134,19 @@ useEffect(() => {
                             </> 
                 break;
         case 'facility':
-        return  <>  {selectedNodeRef.current[0]?.nodes && selectedNodeRef.current[0].nodes.length > 0 ? 
-            <> <MapComponent facilityLat={textName.data} facilityLong={textName.data} selectedNodeRef={selectedNodeRef}/> </> : ''
-             } 
-                        </> 
+                    return (
+                    <>
+                    {/* <article className="topolypositon"> */}
+                        {selectedNodeRef.current[0] && (
+                            <MapComponent 
+                                facilityLat={textName.data?.lat} 
+                                facilityLong={textName.data?.long} 
+                                selectedNodeRef={selectedNodeRef} 
+                            />
+                        )}
+                        {/* </article> */}
+                    </>
+                ); 
             break;
             case 'Trains':
                 return  <TrainView textName={textName}/>
@@ -151,6 +161,44 @@ useEffect(() => {
             <YardTbtwo textName={textName}/>
                 </>
                     break;
+            default:
+                return null;
+                break;
+        }
+    }
+
+    const renderMapSection=(textName)=>{
+        switch (textName.data.deviceType) {
+            case 'Switch':
+              return  <> <MapComponent textName={textName}/> 
+                            <NodeTable  textName={textName}/>
+                           </> 
+                break;
+                case 'Radio':
+              return  <> <MapComponent textName={textName}/> 
+                            <NodeTable  textName={textName}/>
+
+                           </> 
+                break;
+                  case 'Camera':
+              return  <> <MapComponent textName={textName}/> 
+                            <NodeTable  textName={textName}/>
+
+                           </> 
+                break;
+            case 'Desktop':
+              return  <> <MapComponent textName={textName}/> 
+                            <NodeTable  textName={textName}/>
+
+                           </> 
+                break;
+                  case 'Printer':
+              return  <> <MapComponent textName={textName}/> 
+                            <NodeTable  textName={textName}/>
+
+                           </> 
+                break;
+      
             default:
                 return null;
                 break;
@@ -218,7 +266,6 @@ useEffect(() => {
         setTrainView(true);
         setStationView(false);
     }
-
 
     return (
         <article className="display-f">
@@ -317,6 +364,7 @@ useEffect(() => {
 
              
                     </article>
+                    <article className="topolypositon">
 
                         {stationView === true
                                 ? (
@@ -327,11 +375,15 @@ useEffect(() => {
                                         ? renderSectFacility(textName)
                                         : renderSectComponent(textName)
                                     ) :''}
+
+
+                                    {textName.data &&  textName.data.deviceType &&  renderMapSection(textName) }
                         {/* {textName?.data?.mode === 'stations' ? <> <MapComponent facilityLat={textName.data.lat} facilityLong={textName.data.long}/> </> : ''} */}
                                     {/* {locationData[0]?.nodes && locationData[0].nodes.length > 0 ? 
                                     <> <MapComponent facilityLat={textName.data} facilityLong={textName.data} locationData={locationData}/> </> : ''
                                      } */}
                                {trainView === true ?  renderSectTrainView(trainView) :''}
+                               </article>
                 </article>
                 </article>
 

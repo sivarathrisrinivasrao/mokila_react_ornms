@@ -34,7 +34,7 @@ const ProvisionTb = ({ getProviContData }) => {
         const username = 'admin';
         const password = 'admin';
          const token = btoa(`${username}:${password}`)
-        const response = await fetch(`http://192.168.66.167:8980/metronms/api/v2/nodes/search?_s=sysName==${firmipText}*,label==${firmipText},assetRecord.serialNumber==${firmipText}&limit=100&offset=0&order=asc`, {
+        const response = await fetch(`api/v2/nodes/search?_s=sysName==${firmipText}*,label==${firmipText},assetRecord.serialNumber==${firmipText}&limit=100&offset=0&order=asc`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
@@ -178,8 +178,8 @@ const ProvisionTb = ({ getProviContData }) => {
     let show = unassignLabel || 'none';
     let limit = limitValueSelLabel || '100';
   
-    // const url = `http://192.168.66.167:8980/metronms/api/v2/discovery/showunprovisioned?show=${show}&ofs=0&limit=${limit}&sort=sysUptime&by=desc`;
-     const url='http://192.168.66.167:8980/metronms/api/v2/discovery/showunprovisioned?show=none&ofs=0&limit=25&sort=ipAddress&by=desc'
+    // const url = `api/v2/discovery/showunprovisioned?show=${show}&ofs=0&limit=${limit}&sort=sysUptime&by=desc`;
+     const url='api/v2/discovery/showunprovisioned?show=none&ofs=0&limit=25&sort=ipAddress&by=desc'
   
     const intervalId = setInterval(() => {
       getDataUnprovisiontbData(url);

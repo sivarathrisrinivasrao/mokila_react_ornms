@@ -14,6 +14,7 @@ import StationNodeDetails from '../pages/Dashboard/stationnodeview';
 import TranscoderView from '../pages/Dashboard/transcoderview';
 import TrainNodeView from '../pages/Dashboard/trainnodeview';
 import ObcNodeView from '../pages/Dashboard/obcnodeview';
+// import LoginPagee from '../pages/Navbar/loginpage';
 
 const RoutesPage = () => {
    return (
@@ -31,6 +32,7 @@ const RoutesPage = () => {
             <Route  exact path="/Event" element={<EventPg />} />
             <Route exact path="/Inventory" element={<InventRpt />} />
             <Route exact path="/Setting" element={<SettPage />} />
+            {/* <Route path="/loginPage" element={<LoginPagee/>} /> */}
             <Route exact path="*" element={<p>Error Not Found</p>} />
          </Routes>
       </Router>

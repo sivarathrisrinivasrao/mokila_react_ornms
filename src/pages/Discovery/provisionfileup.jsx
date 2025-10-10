@@ -28,7 +28,7 @@ const ProvisionFileUp = () => {
             const username = 'admin';
             const password = 'admin';
             const token = btoa(`${username}:${password}`)
-            const response = await fetch("http://192.168.66.167:8980/metronms/api/v2/nodes/nodeupdate", {
+            const response = await fetch("api/v2/nodes/nodeupdate", {
                 method: "POST",
                 headers: {
                     'Authorization': `Basic ${token}`

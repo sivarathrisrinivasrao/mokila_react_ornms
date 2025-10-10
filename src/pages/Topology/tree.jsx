@@ -113,12 +113,13 @@ const TreeNode = ({ node, selectedNode, setSelectedNode,getElementAtEvent,isLast
  
 
   const getNodeLabel = (node) => {
-    const mode = node.data?.mode || node?.nodes?.length;
+    let nodeArr = Array.isArray(node) ? node : [node];
+    const mode = node.data?.mode || nodeArr?.length || node.data?.deviceType;
   
     if (mode === "region" || mode === "location") {
       return node.data?.display || node.text || "Unknown";
     } else if (
-      mode === "AP" || 
+      mode === "Switch" || 
       mode === "CAM" || 
       mode === "transcoder" || 
       mode === "encoder"
@@ -128,8 +129,6 @@ const TreeNode = ({ node, selectedNode, setSelectedNode,getElementAtEvent,isLast
       return node.text || "Unnamed Facility";
     } else if (node.data?.parent === "yard" || mode === 'global') {
       return node.data?.display || "Unnamed Yard";
-    }else if(mode >0){
-      return node?.nodes[0]?.ip || "srinivas";
     } else {
       return node.data?.display || node.text || "Unknow";
     }
@@ -140,7 +139,8 @@ const TreeNode = ({ node, selectedNode, setSelectedNode,getElementAtEvent,isLast
   
 
   const getIconClass=(node)=>{
-    const mode = node.data?.mode;
+    const mode = node.data?.mode|| node.data?.deviceType;
+    //return mode + "-img-icon";
     if(mode ==='global'){
       return 'glob-img-icon';
     }else if(mode==='region'){
@@ -149,11 +149,15 @@ const TreeNode = ({ node, selectedNode, setSelectedNode,getElementAtEvent,isLast
        return 'section-img-icon';
     }else if(mode ==='facility'){
       return 'station-img-icon';
-    }else if(mode ==='AP'){
+    }else if(mode ==='Radio'){
       return 'cloap-img-icon';
-    }else if(mode==='encoder' || mode ==='transcoder'){
+    }else if(mode==='Switch' || mode ==='transcoder'){
       return 'encoder-img-icon';
-    }else if(mode ==='CAM'){
+    }else if(mode ==='Camera'){
+      return 'cam-img-icon'
+    }else if(mode ==='Desktop'){
+      return 'cam-img-icon'
+    }else if(mode ==='Printer'){
       return 'cam-img-icon'
     }
 

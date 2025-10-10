@@ -85,7 +85,7 @@ thead.distbtwo>tr{border-bottom: 2px solid rgb(33 35 39 / 7%);}
 thead.distbtwo>tr>th{font-size: 12.5px;font-family: "Lato-Regular";font-weight: 900;padding: 7px;color: #212327;letter-spacing: 0.6px;}
 
 tbody.distbbdtwo>tr>td{font-size: 12px;font-family: "Lato-Regular";padding: 6px;letter-spacing: 0.2px;color: #50565e;}
-tbody.distbbdtwo>tr:nth-child(odd){        background-color: rgb(229 241 255 / 50%);
+tbody.distbbdtwo>tr:nth-child(odd){        background-color: #fff;
 }
 .distbbdtwo{border-bottom: 1px solid rgb(33 35 39 / 7%);}
 tbody.distbbdtwo>tr:nth-child(even){        background-color:white;
